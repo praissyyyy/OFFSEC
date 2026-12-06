@@ -1,33 +1,63 @@
-Practicum 6:
-# 1. Check installation
-which mosquitto
 
-# 2. Install
+# EXPERIMENT 6: MQTT COMMUNICATION USING MOSQUITTO
+
+# AIM:
+# Configure MQTT broker with authentication and ACL-based access control.
+# Demonstrate communication between publisher and subscriber.
+
+# STEP 1: INSTALL MOSQUITTO
 sudo apt update
 sudo apt install mosquitto mosquitto-clients -y
 
-# 3. Stop service
+# STEP 2: STOP SERVICE AND CREATE FOLDER
 sudo systemctl stop mosquitto
-
-# 4. Create folder
 mkdir -p ~/practicum6
-cd ~/practicum6
 
-# 5. Create configuration
-nano basic.conf
+# STEP 3: CREATE USERNAME AND PASSWORD
+mosquitto_passwd -c ~/practicum6/iotlab-passwd monitor
 
-# 6. Create password
-mosquitto_passwd -c iotlab-passwd monitor
+# STEP 4: CREATE ACL FILE
+nano ~/practicum6/iotlab-acl
 
-# 7. Create ACL
-nano iotlab-acl
+# ADD THESE TWO LINES:
+user monitor
+topic readwrite home/lab/#
 
-# 8. Start broker
+# SAVE: Ctrl+O, Enter, Ctrl+X
+
+# STEP 5: CREATE BROKER CONFIGURATION
+nano ~/practicum6/basic.conf
+
+# ADD THESE FOUR LINES:
+ listener 1883 127.0.0.1
+ allow_anonymous false
+ password_file /home/swetha/practicum6/iotlab-passwd
+ acl_file /home/swetha/practicum6/iotlab-acl
+
+# SAVE: Ctrl+O, Enter, Ctrl+X
+
+# STEP 6: START BROKER (TERMINAL 1)
 mosquitto -c ~/practicum6/basic.conf -v
 
-Terminal 2 – Subscriber
+# KEEP THIS TERMINAL OPEN.
 
+# STEP 7: START SUBSCRIBER (TERMINAL 2)
 mosquitto_sub -h 127.0.0.1 -p 1883 -t home/lab/temperature -u monitor -P 'YOUR_PASSWORD' -v
 
-Terminal 3 – Publisher
+# STEP 8: START PUBLISHER (TERMINAL 3)
 mosquitto_pub -h 127.0.0.1 -p 1883 -t home/lab/temperature -u monitor -P 'YOUR_PASSWORD' -m "25.4C"
+
+# Replace YOUR_PASSWORD with the password created in Step 3.
+
+# EXPECTED SUBSCRIBER OUTPUT:
+# home/lab/temperature 25.4C
+
+# STEP 9: CHECK MQTT PORT (OPTIONAL)
+sudo ss -lntp | grep 1883
+
+# STEP 10: VIEW CONFIGURATION (OPTIONAL)
+cat ~/practicum6/basic.conf
+ls -l ~/practicum6/
+
+# TO STOP THE BROKER:
+# Press Ctrl+C in Terminal 1.
