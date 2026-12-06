@@ -1,0 +1,277 @@
+(all that i have put in the bracket are not commands. Just for reference okay ahh)
+
+
+Practicum 1
+# 1. Check target connectivity
+ping 192.168.56.102
+
+# 2. WHOIS lookup
+whois youtube.com
+
+# 3. Subdomain enumeration
+sublist3r -d youtube.com
+
+# 4. Information gathering
+theHarvester -d youtube.com -b duckduckgo -l 50
+
+# 5. Host discovery
+nmap -sn 192.168.56.102
+
+# 6. TCP connect scan
+nmap -sT 192.168.56.102
+
+# 7. Service version detection
+nmap -sV 192.168.56.102
+
+# 8. HTTP headers
+curl -I http://192.168.56.102
+
+# 9. Trace network route
+traceroute 192.168.56.102
+
+# 10. Web server vulnerability checks
+nikto -h http://192.168.56.102 -Tuning 23b
+
+(that's all for practicum 1....if you get any error refer below)
+
+
+ip addr - (run this command in both metasploit and kali(terminal))
+(after this everything is done in kali linux copy the metasploit ip addr alone. it is located in etho near inet)
+
+ping 192.168.56.102 (--> ip addr of metasploit or target ip)
+whois youtube.com (--> if not installed run below command)
+sudo apt install whois -y
+
+sublist3r (--> if not installed run below command)
+sudo apt update
+sudo apt install sublist3r -y
+sublist3r -d youtube.com(--> here some erro is coming alan said package problem)
+
+theHarvester -d youtube.com -b duckduckgo -l 50
+(-d specifies the domain.
+-b specifies the search source.
+-l 50 limits the number of results.)
+
+nmap -sn 192.168.56.102 (--> use metsploit ip addr)
+nmap -sT 192.168.56.102 (--> use metsploit ip addr)
+nmap -sV 192.168.56.102 (--> use metsploit ip addr)
+
+curl -I http://192.168.56.102 (--> use metsploit ip addr )
+
+traceroute 192.168.56.102 (--> use metsploit ip addr ) (--> if not installed run below command)
+sudo apt install traceroute -y 
+
+nikto -h http://192.168.56.102 -Tuning 23b. (--> use metsploit ip addr ) (--> if not installed run below command)
+sudo apt install traceroute -y 
+sudo apt install nikto -y
+
+
+Practicum 2
+# 1. IP address
+ip addr
+
+# 2. Ping
+ping 192.168.19.132
+
+# 3. Network discovery
+nmap -sn 192.168.19.0/24
+
+# 4. TCP Connect Scan
+nmap -sT 192.168.19.0/24
+
+# 5. ARP Scan
+sudo arp-scan 192.168.19.0/24
+
+# 6. Default Nmap Scan
+sudo nmap 192.168.19.132
+
+# 7. Service Version Detection
+sudo nmap -sV 192.168.19.132
+
+# 8. Netcat – FTP Port
+nc -nv -w 3 192.168.19.132 21
+
+# 9. CURL – HTTP Headers
+curl -I http://192.168.19.132
+
+
+Practicum 3:
+Part A – Kali Linux terminal
+# 1. Check IP address
+ip addr
+
+# 2. Ping target
+ping 192.168.19.132
+
+# 3. Nmap version detection
+nmap -sV 192.168.19.132
+
+# 4. Start Metasploit
+msfconsole
+Part B – Inside Metasploit (msf6 >)
+# 5. Show auxiliary modules
+show auxiliary
+
+# 6. Show exploits
+show exploits
+
+# 7. Search HTTP version scanner
+search http_version
+
+# 8. Select scanner
+use auxiliary/scanner/http/http_version
+
+# 9. Show options
+show options
+
+# 10. Set target IP
+set RHOSTS 192.168.19.132
+
+# 11. Verify options
+show options
+
+# 12. Run scanner
+run
+
+
+Practicum 5:
+Part A – Terminal commands
+# 1. Check Burp Suite
+which burpsuite
+
+# 2. Install ZAP
+sudo apt update
+sudo apt install zaproxy -y
+
+# 3. Check ZAP
+which zaproxy
+
+# 4. Open Burp Suite
+burpsuite
+
+Part B – Burp Suite steps
+1. Open Burp Suite.
+2. Select Temporary project.
+3. Use Burp defaults.
+4. Start Burp.
+5. Proxy → Intercept.
+6. Open Burp browser.
+7. Visit lab website.
+8. Intercept ON → Forward.
+9. HTTP History.
+10. Right-click request → Send to Repeater.
+11. Repeater → Send.
+
+# 5. Open OWASP ZAP
+zaproxy
+
+Part C – ZAP steps
+Open ZAP.
+Quick Start.
+Manual Explore.
+Enter target URL.
+Launch Browser.
+Browse the website.
+Return to ZAP.
+Check Sites.
+Check History.
+Check Alerts.
+
+Practicum 6:
+# 1. Check installation
+which mosquitto
+
+# 2. Install
+sudo apt update
+sudo apt install mosquitto mosquitto-clients -y
+
+# 3. Stop service
+sudo systemctl stop mosquitto
+
+# 4. Create folder
+mkdir -p ~/practicum6
+cd ~/practicum6
+
+# 5. Create configuration
+nano basic.conf
+
+# 6. Create password
+mosquitto_passwd -c iotlab-passwd monitor
+
+# 7. Create ACL
+nano iotlab-acl
+
+# 8. Start broker
+mosquitto -c ~/practicum6/basic.conf -v
+
+Terminal 2 – Subscriber
+
+mosquitto_sub -h 127.0.0.1 -p 1883 -t home/lab/temperature -u monitor -P 'YOUR_PASSWORD' -v
+
+Terminal 3 – Publisher
+mosquitto_pub -h 127.0.0.1 -p 1883 -t home/lab/temperature -u monitor -P 'YOUR_PASSWORD' -m "25.4C"
+
+
+Practicum 7:
+Part A – Install GoPhish
+Terminal 1
+# 1. Update Kali
+sudo apt update
+
+# 2. Install GoPhish
+sudo apt install -y gophish
+
+# 3. Check installation
+which gophish
+
+# 4. Start GoPhish
+gophish
+
+Keep Terminal 1 running.
+Part B – Install MailHog
+Terminal 2
+
+# 1. Install Go
+sudo apt update
+sudo apt install -y golang-go
+
+# 2. Check Go version
+go version
+
+# 3. Install MailHog
+go install github.com/mailhog/MailHog@latest
+
+# 4. Check MailHog
+~/go/bin/MailHog -h
+
+# 5. Start MailHog
+~/go/bin/MailHog
+
+Keep Terminal 2 running.
+
+Part C – Open both applications
+Open your browser:
+Application	Address
+GoPhish	https://127.0.0.1:3333
+MailHog	http://127.0.0.1:8025
+MailHog SMTP	127.0.0.1:1025
+
+GoPhish login credentials are displayed in its terminal when it starts for the first time.
+Part D – Configure GoPhish
+1. Open GoPhish.
+2. Click Sending Profiles.
+3. Click New Profile.
+4. Enter:
+Field	Value
+Name	MailHog Test
+SMTP From	test@example.com
+Host	127.0.0.1:1025
+Username	Blank
+Password	Blank
+
+5. Save the profile.
+6. Use Send Test Email with a dummy recipient.
+7. Open MailHog.
+8. Check whether the email appears.
+Expected result
+The test email should appear in the MailHog inbox.
