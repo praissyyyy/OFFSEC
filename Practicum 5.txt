@@ -1,0 +1,42 @@
+Practicum 5:
+Part A – Terminal commands
+# 1. Check Burp Suite
+which burpsuite
+
+# 2. Install ZAP
+sudo apt update
+sudo apt install zaproxy -y
+
+# 3. Check ZAP
+which zaproxy
+
+# 4. Open Burp Suite
+burpsuite
+
+Part B – Burp Suite steps
+1. Open Burp Suite.
+2. Select Temporary project.
+3. Use Burp defaults.
+4. Start Burp.
+5. Proxy → Intercept.
+6. Open Burp browser.
+7. Visit lab website.
+8. Intercept ON → Forward.
+9. HTTP History.
+10. Right-click request → Send to Repeater.
+11. Repeater → Send.
+
+# 5. Open OWASP ZAP
+zaproxy
+
+Part C – ZAP steps
+Open ZAP.
+Quick Start.
+Manual Explore.
+Enter target URL.
+Launch Browser.
+Browse the website.
+Return to ZAP.
+Check Sites.
+Check History.
+Check Alerts.

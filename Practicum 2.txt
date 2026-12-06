@@ -1,0 +1,27 @@
+Practicum 2
+# 1. IP address
+ip addr
+
+# 2. Ping
+ping 192.168.19.132
+
+# 3. Network discovery
+nmap -sn 192.168.19.0/24
+
+# 4. TCP Connect Scan
+nmap -sT 192.168.19.0/24
+
+# 5. ARP Scan
+sudo arp-scan 192.168.19.0/24
+
+# 6. Default Nmap Scan
+sudo nmap 192.168.19.132
+
+# 7. Service Version Detection
+sudo nmap -sV 192.168.19.132
+
+# 8. Netcat – FTP Port
+nc -nv -w 3 192.168.19.132 21
+
+# 9. CURL – HTTP Headers
+curl -I http://192.168.19.132

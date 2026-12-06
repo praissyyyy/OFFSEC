@@ -1,0 +1,37 @@
+Practicum 3:
+Part A – Kali Linux terminal
+# 1. Check IP address
+ip addr
+
+# 2. Ping target
+ping 192.168.19.132
+
+# 3. Nmap version detection
+nmap -sV 192.168.19.132
+
+# 4. Start Metasploit
+msfconsole
+Part B – Inside Metasploit (msf6 >)
+# 5. Show auxiliary modules
+show auxiliary
+
+# 6. Show exploits
+show exploits
+
+# 7. Search HTTP version scanner
+search http_version
+
+# 8. Select scanner
+use auxiliary/scanner/http/http_version
+
+# 9. Show options
+show options
+
+# 10. Set target IP
+set RHOSTS 192.168.19.132
+
+# 11. Verify options
+show options
+
+# 12. Run scanner
+run

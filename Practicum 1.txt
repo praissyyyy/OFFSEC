@@ -1,0 +1,63 @@
+Practicum 1
+# 1. Check target connectivity
+ping 192.168.56.102
+
+# 2. WHOIS lookup
+whois youtube.com
+
+# 3. Subdomain enumeration
+sublist3r -d youtube.com
+
+# 4. Information gathering
+theHarvester -d youtube.com -b duckduckgo -l 50
+
+# 5. Host discovery
+nmap -sn 192.168.56.102
+
+# 6. TCP connect scan
+nmap -sT 192.168.56.102
+
+# 7. Service version detection
+nmap -sV 192.168.56.102
+
+# 8. HTTP headers
+curl -I http://192.168.56.102
+
+# 9. Trace network route
+traceroute 192.168.56.102
+
+# 10. Web server vulnerability checks
+nikto -h http://192.168.56.102 -Tuning 23b
+
+(that's all for practicum 1....if you get any error refer below)
+
+
+ip addr - (run this command in both metasploit and kali(terminal))
+(after this everything is done in kali linux copy the metasploit ip addr alone. it is located in etho near inet)
+
+ping 192.168.56.102 (--> ip addr of metasploit or target ip)
+whois youtube.com (--> if not installed run below command)
+sudo apt install whois -y
+
+sublist3r (--> if not installed run below command)
+sudo apt update
+sudo apt install sublist3r -y
+sublist3r -d youtube.com(--> here some erro is coming alan said package problem)
+
+theHarvester -d youtube.com -b duckduckgo -l 50
+(-d specifies the domain.
+-b specifies the search source.
+-l 50 limits the number of results.)
+
+nmap -sn 192.168.56.102 (--> use metsploit ip addr)
+nmap -sT 192.168.56.102 (--> use metsploit ip addr)
+nmap -sV 192.168.56.102 (--> use metsploit ip addr)
+
+curl -I http://192.168.56.102 (--> use metsploit ip addr )
+
+traceroute 192.168.56.102 (--> use metsploit ip addr ) (--> if not installed run below command)
+sudo apt install traceroute -y 
+
+nikto -h http://192.168.56.102 -Tuning 23b. (--> use metsploit ip addr ) (--> if not installed run below command)
+sudo apt install traceroute -y 
+sudo apt install nikto -y

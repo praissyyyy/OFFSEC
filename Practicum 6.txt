@@ -1,0 +1,33 @@
+Practicum 6:
+# 1. Check installation
+which mosquitto
+
+# 2. Install
+sudo apt update
+sudo apt install mosquitto mosquitto-clients -y
+
+# 3. Stop service
+sudo systemctl stop mosquitto
+
+# 4. Create folder
+mkdir -p ~/practicum6
+cd ~/practicum6
+
+# 5. Create configuration
+nano basic.conf
+
+# 6. Create password
+mosquitto_passwd -c iotlab-passwd monitor
+
+# 7. Create ACL
+nano iotlab-acl
+
+# 8. Start broker
+mosquitto -c ~/practicum6/basic.conf -v
+
+Terminal 2 – Subscriber
+
+mosquitto_sub -h 127.0.0.1 -p 1883 -t home/lab/temperature -u monitor -P 'YOUR_PASSWORD' -v
+
+Terminal 3 – Publisher
+mosquitto_pub -h 127.0.0.1 -p 1883 -t home/lab/temperature -u monitor -P 'YOUR_PASSWORD' -m "25.4C"

@@ -1,0 +1,63 @@
+Practicum 7:
+Part A – Install GoPhish
+Terminal 1
+# 1. Update Kali
+sudo apt update
+
+# 2. Install GoPhish
+sudo apt install -y gophish
+
+# 3. Check installation
+which gophish
+
+# 4. Start GoPhish
+gophish
+
+Keep Terminal 1 running.
+Part B – Install MailHog
+Terminal 2
+
+# 1. Install Go
+sudo apt update
+sudo apt install -y golang-go
+
+# 2. Check Go version
+go version
+
+# 3. Install MailHog
+go install github.com/mailhog/MailHog@latest
+
+# 4. Check MailHog
+~/go/bin/MailHog -h
+
+# 5. Start MailHog
+~/go/bin/MailHog
+
+Keep Terminal 2 running.
+
+Part C – Open both applications
+Open your browser:
+Application	Address
+GoPhish	https://127.0.0.1:3333
+MailHog	http://127.0.0.1:8025
+MailHog SMTP	127.0.0.1:1025
+
+GoPhish login credentials are displayed in its terminal when it starts for the first time.
+Part D – Configure GoPhish
+1. Open GoPhish.
+2. Click Sending Profiles.
+3. Click New Profile.
+4. Enter:
+Field	Value
+Name	MailHog Test
+SMTP From	test@example.com
+Host	127.0.0.1:1025
+Username	Blank
+Password	Blank
+
+5. Save the profile.
+6. Use Send Test Email with a dummy recipient.
+7. Open MailHog.
+8. Check whether the email appears.
+Expected result
+The test email should appear in the MailHog inbox.
